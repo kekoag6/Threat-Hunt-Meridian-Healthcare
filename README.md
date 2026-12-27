@@ -432,7 +432,7 @@ Masquerading works on responders, not just on scanners. `health_check` in `/opt/
 | Credential Access | Unsecured Credentials: Credentials In Files | `T1552.001` | `/etc/passwd` 04:07:59, `database.conf` 04:08:34 |
 | Initial Access / Persistence | Valid Accounts | `T1078` | `svc_backup` SSH from `10.1.134.57`, 57 s later |
 | Privilege Escalation | Abuse Elevation Control Mechanism: Setuid and Setgid | `T1548.001` | `/tmp/rootbash -p`, `auid=1001`, `euid=0` |
-| Defense Evasion | Masquerading: Match Legitimate Name or Location | `T1036.005` | `/opt/meridian/scripts/health_check` |
+| Stealth | Masquerading: Match Legitimate Name or Location | `T1036.005` | `/opt/meridian/scripts/health_check` |
 | Defense Impairment | Disable or Modify Tools | `T1685` | `sysmon.service` deactivated 03:08:19, never restarted — defensive collateral, not attacker action |
 | Collection | Data from Information Repositories | `T1213` | Patient data export, 03:56:28 |
 | Command and Control | Application Layer Protocol | `T1071` | Repeated callbacks to `10.1.134.57:43212` |
