@@ -371,7 +371,7 @@ The finding: Linux Sysmon stopped at 03:08:19 and never came back, eliminating p
 
 Why it is the right answer and `meridian-netmon` is not: the question is what the removal *cost the investigation*. Losing network monitoring cost host socket evidence — but Defender's exfil alerts still recorded the outbound attempts, so the network story stayed reconstructable. Losing Sysmon removed process creation and command-line visibility, and nothing in the estate replaced it. Every attacker action after 03:08 — the SSH session, the SUID shell, the beacon launch — has no Sysmon process-creation record. The chain in this report had to be rebuilt by correlating the remaining Audit, Auth, Syslog and Defender sources instead.
 
-MITRE ATT&CK: `T1562.001` — Impair Defenses: Disable or Modify Tools. Ordinarily an attacker technique. Here it is defensive collateral: the estate did it to itself, 39 minutes before the attacker arrived.
+MITRE ATT&CK: `T1685` — Disable or Modify Tools. Ordinarily an attacker technique. Here it is defensive collateral: the estate did it to itself, 39 minutes before the attacker arrived.
 
 The lesson: a compelling single-candidate hypothesis outcompeted systematic enumeration, and enumeration was right. Confidence in a hypothesis is not evidence for it, and re-wording a conclusion is not the same as re-testing it. Security tooling telemetry is evidence, not ground truth — including when the tooling is your own.
 
@@ -433,7 +433,7 @@ Masquerading works on responders, not just on scanners. `health_check` in `/opt/
 | Initial Access / Persistence | Valid Accounts | `T1078` | `svc_backup` SSH from `10.1.134.57`, 57 s later |
 | Privilege Escalation | Abuse Elevation Control Mechanism: Setuid and Setgid | `T1548.001` | `/tmp/rootbash -p`, `auid=1001`, `euid=0` |
 | Defense Evasion | Masquerading: Match Legitimate Name or Location | `T1036.005` | `/opt/meridian/scripts/health_check` |
-| Defense Evasion | Impair Defenses: Disable or Modify Tools | `T1562.001` | `sysmon.service` deactivated 03:08:19, never restarted — defensive collateral, not attacker action |
+| Defense Impairment | Disable or Modify Tools | `T1685` | `sysmon.service` deactivated 03:08:19, never restarted — defensive collateral, not attacker action |
 | Collection | Data from Information Repositories | `T1213` | Patient data export, 03:56:28 |
 | Command and Control | Application Layer Protocol | `T1071` | Repeated callbacks to `10.1.134.57:43212` |
 | Command and Control | Non-Standard Port | `T1571` | Port `43212` |
